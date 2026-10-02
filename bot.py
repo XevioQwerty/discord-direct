@@ -14,6 +14,7 @@ from discord.ext import commands
 from dotenv import load_dotenv
 
 import hub
+import zerotier
 
 # ── Config ────────────────────────────────────────────────────────────────────
 load_dotenv()
@@ -637,6 +638,7 @@ class DiscoGoon(commands.Bot):
 
 bot = DiscoGoon()
 hub.setup(bot, fetch=get_file, fetch_fresh=get_file_fresh)
+zerotier.setup(bot)
 
 # ── /send ──────────────────────────────────────────────────────────────────────
 
