@@ -1,0 +1,31 @@
+{
+  "message": {
+    "embeds": [
+      {
+        "title": "📢 New bot commands: ZeroTier & Minecraft",
+        "description": "Two new commands. Only you can see the replies, so use them anywhere.",
+        "color": 16757825,
+        "fields": [
+          {
+            "name": "🌐 </zerotier:1555428094612086886>",
+            "value": "Shows the **network ID** so you can copy it and join. Once you've joined, ask an admin to approve you.\n-# With the **zerotier** role you'll also see every device, its IP and who's online.",
+            "inline": false
+          },
+          {
+            "name": "⛏️ </minecraft:1555447492684943410>",
+            "value": "Status panel for the **Hardcore 26.3** server: IP (`mc.xevio.org`), online/offline, players and TPS.\n-# Use **📋 Copy IP** for the address and **🔄 Refresh** to update it.",
+            "inline": false
+          },
+          {
+            "name": "🛡️ Admins only",
+            "value": "**ZeroTier:** </zerotier-admin authorize:1555435395947302912> · </zerotier-admin rename:1555435395947302912> · </zerotier-admin deauthorize:1555435395947302912> · </zerotier-admin remove:1555435395947302912>\n-# Start typing in **member_id** to pick a device by ID or name.\n**Minecraft:** </minecraft-admin whitelist-add:1555447492684943411> · </minecraft-admin whitelist-remove:1555447492684943411> · </minecraft-admin whitelist:1555447492684943411>\n-# The </minecraft:1555447492684943410> panel also gets **Start / Restart / Stop** buttons for admins.",
+            "inline": false
+          }
+        ],
+        "footer": {
+          "text": "Click a blue command name to use it"
+        }
+      }
+    ]
+  }
+}
