@@ -14,13 +14,26 @@ import discord
 WAITING_ROOM = 1273853602242494464  # ❗｜^ Waiting Room ^
 GOON_SQUAD   = 1271154176285737093  # 🔒｜The Goon Squad (pings go in its text chat)
 IGNORED      = {
-    1337196590120697940,  # mr.assetto — self-bot that sits in the VC 24/7
-    1483288476089585787,  # GOONFLIX bot
-}
+    1337196590120697940,  # mr.assetto — self-bot (a user account, so the bot check can't catch it)
+}  # real bot accounts (GOONFLIX, GooneyTunes, …) are skipped automatically
 DELETE_AFTER = 5   # seconds before the ping message disappears
 COOLDOWN     = 60  # seconds before the same person can trigger another ping
 
 _last_ping: dict[int, float] = {}
+_is_bot: dict[int, bool] = {}  # user id → bot flag (never changes, so cache forever)
+
+
+async def _bot_account(guild: discord.Guild, uid: int) -> bool:
+    """Members already in a VC when we connect aren't cached (no members intent), so fall back to REST."""
+    if uid not in _is_bot:
+        member = guild.get_member(uid)
+        if member is None:
+            try:
+                member = await guild.fetch_member(uid)
+            except discord.HTTPException:
+                return False
+        _is_bot[uid] = member.bot
+    return _is_bot[uid]
 
 
 async def _on_voice_state_update(member: discord.Member, before: discord.VoiceState, after: discord.VoiceState) -> None:
@@ -37,8 +50,7 @@ async def _on_voice_state_update(member: discord.Member, before: discord.VoiceSt
         return
     targets = [
         uid for uid in squad.voice_states
-        if uid not in IGNORED and uid != member.id
-        and not getattr(member.guild.get_member(uid), "bot", False)
+        if uid not in IGNORED and uid != member.id and not await _bot_account(member.guild, uid)
     ]
     if not targets:
         return
