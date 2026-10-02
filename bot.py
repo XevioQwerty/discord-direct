@@ -15,6 +15,7 @@ from dotenv import load_dotenv
 
 import hub
 import zerotier
+import minecraft
 import waitingroom
 
 # ── Config ────────────────────────────────────────────────────────────────────
@@ -640,6 +641,7 @@ class DiscoGoon(commands.Bot):
 bot = DiscoGoon()
 hub.setup(bot, fetch=get_file, fetch_fresh=get_file_fresh)
 zerotier.setup(bot)
+minecraft.setup(bot)
 waitingroom.setup(bot)
 
 # ── /send ──────────────────────────────────────────────────────────────────────
