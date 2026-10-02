@@ -184,23 +184,23 @@ def _choice(member: dict) -> app_commands.Choice[str]:
     node = member.get("nodeId") or ""
     name = (member.get("name") or "").strip() or "(unnamed)"
     ip = (cfg.get("ipAssignments") or ["no IP"])[0]
-    state = "" if cfg.get("authorized") else " · ⏳ pending"
-    return app_commands.Choice(name=f"{name} · {node} · {ip}{state}"[:100], value=node)
+    state = "" if cfg.get("authorized") else " · ⏳ not authorized"
+    return app_commands.Choice(name=f"{node} — {name} ({ip}){state}"[:100], value=node)
 
 
-def _member_autocomplete(want_authorized: bool | None):
+def _member_autocomplete(prefer_authorized: bool | None):
+    """Suggest every device as "id — name (ip)"; *prefer_authorized* sorts that group first."""
     async def autocomplete(interaction: discord.Interaction, current: str) -> list[app_commands.Choice[str]]:
         try:
             members = await _cached_members()
         except Exception:
             return []
         q = current.strip().lower()
-        hits = [
-            m for m in members
-            if (want_authorized is None or bool((m.get("config") or {}).get("authorized")) == want_authorized)
-            and (q in (m.get("nodeId") or "") or q in (m.get("name") or "").lower())
-        ]
-        hits.sort(key=lambda m: (m.get("name") or "~").lower())
+        hits = [m for m in members if q in (m.get("nodeId") or "") or q in (m.get("name") or "").lower()]
+        hits.sort(key=lambda m: (
+            prefer_authorized is not None and bool((m.get("config") or {}).get("authorized")) != prefer_authorized,
+            (m.get("name") or "~").lower(),
+        ))
         return [_choice(m) for m in hits[:25]]
     return autocomplete
 
@@ -216,10 +216,10 @@ async def _respond(interaction: discord.Interaction, text: str) -> None:
 
 @admin_group.command(name="authorize", description="Let a device onto the network (and name it)")
 @app_commands.describe(
-    member_id="10-character ZeroTier address (pending devices are listed; any ID can be pre-authorized)",
+    member_id="Pick a device (waiting ones listed first) or paste any 10-character ID to pre-authorize",
     name="Name to show for this device, e.g. \"Bobby PC\"",
 )
-@app_commands.autocomplete(member_id=_member_autocomplete(want_authorized=False))
+@app_commands.autocomplete(member_id=_member_autocomplete(prefer_authorized=False))
 async def admin_authorize(interaction: discord.Interaction, member_id: str, name: str | None = None) -> None:
     node = _clean_id(member_id)
     if not node:
@@ -242,7 +242,7 @@ async def admin_authorize(interaction: discord.Interaction, member_id: str, name
 
 @admin_group.command(name="rename", description="Change the name shown for a device")
 @app_commands.describe(member_id="Device to rename", name="New name, e.g. \"Bobby PC\"")
-@app_commands.autocomplete(member_id=_member_autocomplete(want_authorized=None))
+@app_commands.autocomplete(member_id=_member_autocomplete(prefer_authorized=None))
 async def admin_rename(interaction: discord.Interaction, member_id: str, name: str) -> None:
     node = _clean_id(member_id)
     if not node:
@@ -265,7 +265,7 @@ async def admin_rename(interaction: discord.Interaction, member_id: str, name: s
 
 @admin_group.command(name="deauthorize", description="Kick a device off the network but keep it listed (re-authorize later)")
 @app_commands.describe(member_id="Device to deauthorize")
-@app_commands.autocomplete(member_id=_member_autocomplete(want_authorized=True))
+@app_commands.autocomplete(member_id=_member_autocomplete(prefer_authorized=True))
 async def admin_deauthorize(interaction: discord.Interaction, member_id: str) -> None:
     node = _clean_id(member_id)
     if not node:
@@ -285,7 +285,7 @@ async def admin_deauthorize(interaction: discord.Interaction, member_id: str) ->
 
 @admin_group.command(name="remove", description="Delete a device from the network entirely (frees a device slot)")
 @app_commands.describe(member_id="Device to remove")
-@app_commands.autocomplete(member_id=_member_autocomplete(want_authorized=None))
+@app_commands.autocomplete(member_id=_member_autocomplete(prefer_authorized=None))
 async def admin_remove(interaction: discord.Interaction, member_id: str) -> None:
     node = _clean_id(member_id)
     if not node:
