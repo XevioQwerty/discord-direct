@@ -1,5 +1,5 @@
 """/zerotier — ephemeral snapshot of the ZeroTier network via the Central API,
-plus /zerotier-admin authorize|deauthorize|remove for server admins.
+plus /zerotier-admin authorize|rename|deauthorize|remove for server admins.
 
 Shows the network ID, each member's name, managed IP and node ID (all in
 inline code so they tap-to-copy on mobile), and the device count against the
@@ -166,7 +166,7 @@ class AdminGroup(app_commands.Group):
 
 admin_group = AdminGroup(
     name="zerotier-admin",
-    description="Authorize, deauthorize or remove ZeroTier devices",
+    description="Authorize, rename, deauthorize or remove ZeroTier devices",
     default_permissions=discord.Permissions(administrator=True),
     guild_only=True,
 )
@@ -238,6 +238,29 @@ async def admin_authorize(interaction: discord.Interaction, member_id: str, name
     _member_cache[0] = 0.0
     shown = (isinstance(member, dict) and member.get("name")) or name or "(unnamed)"
     await _respond(interaction, f"✅ Authorized **{discord.utils.escape_markdown(shown)}** (`{node}`). It gets an IP within a few seconds.")
+
+
+@admin_group.command(name="rename", description="Change the name shown for a device")
+@app_commands.describe(member_id="Device to rename", name="New name, e.g. \"Bobby PC\"")
+@app_commands.autocomplete(member_id=_member_autocomplete(want_authorized=None))
+async def admin_rename(interaction: discord.Interaction, member_id: str, name: str) -> None:
+    node = _clean_id(member_id)
+    if not node:
+        await interaction.response.send_message(f"`{member_id}` isn't a ZeroTier address (10 hex characters).", ephemeral=True)
+        return
+    await interaction.response.defer(ephemeral=True, thinking=True)
+    new = name.strip()[:100]
+    try:
+        members = await _cached_members()
+        old = next((m.get("name") for m in members if m.get("nodeId") == node), None) or "(unnamed)"
+        async with _session() as session:
+            await _call(session, "POST", f"/network/{_net_id()}/member/{node}", {"name": new})
+    except Exception as exc:
+        await _respond(interaction, f"Couldn't rename `{node}`: {exc}")
+        return
+    _member_cache[0] = 0.0
+    esc = discord.utils.escape_markdown
+    await _respond(interaction, f"✏️ Renamed `{node}`: **{esc(old)}** → **{esc(new)}**")
 
 
 @admin_group.command(name="deauthorize", description="Kick a device off the network but keep it listed (re-authorize later)")
