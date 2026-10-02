@@ -19,7 +19,7 @@ from dotenv import load_dotenv
 # ── Config ────────────────────────────────────────────────────────────────────
 API_BASE     = "https://api.zerotier.com/api/v1"
 DEFAULT_NET  = "233ccaac2703b0e2"  # xvpn; override with ZEROTIER_NETWORK_ID
-ROLE_ID      = 1555430301612769300  # "zerotier" role in Xevio Custom — only members with it may use the command
+ROLE_ID      = 1555430301612769300  # "zerotier" role in Xevio Custom — only members with it see the member list
 DEFAULT_CAP  = 25                  # free plan cap (not exposed by the API); override with ZEROTIER_DEVICE_LIMIT
 ONLINE_MS    = 5 * 60 * 1000  # "last seen" within this window counts as online
 COLOR        = 0xFFB441       # ZeroTier orange
@@ -107,12 +107,21 @@ def build_embed(network: dict, members: list[dict]) -> discord.Embed:
     return embed
 
 
-@app_commands.command(name="zerotier", description="Show the ZeroTier network ID, members, IPs and device count")
+def build_id_embed() -> discord.Embed:
+    net_id = os.getenv("ZEROTIER_NETWORK_ID", DEFAULT_NET)
+    return discord.Embed(
+        title="🌐 Join the ZeroTier network",
+        description=f"**Network ID**\n```\n{net_id}\n```\nJoin it in ZeroTier, then ask an admin to authorize you.",
+        color=COLOR,
+    )
+
+
+@app_commands.command(name="zerotier", description="Get the ZeroTier network ID (members with the zerotier role also see the device list)")
 @app_commands.guild_only()
 async def zerotier_cmd(interaction: discord.Interaction) -> None:
     roles = getattr(interaction.user, "roles", [])
     if not any(r.id == ROLE_ID for r in roles):
-        await interaction.response.send_message("🔒 You need the **zerotier** role to use this.", ephemeral=True)
+        await interaction.response.send_message(embed=build_id_embed(), ephemeral=True)
         return
     await interaction.response.defer(ephemeral=True, thinking=True)
     try:
