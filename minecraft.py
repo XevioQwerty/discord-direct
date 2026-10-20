@@ -25,6 +25,7 @@ from discord import app_commands, ui
 
 # ── Config ────────────────────────────────────────────────────────────────────
 SERVER_DIR     = Path("/home/ubuntu/hardcore26")
+HCBACKUP       = Path("/home/ubuntu/hardcore26-tools/hcbackup.py")
 SERVICE        = "hardcore26"
 SERVER_ADDRESS = "mc.xevio.org"
 SERVER_NAME    = "Hardcore 26.3"
@@ -196,6 +197,7 @@ def build_panel_view(admin: bool) -> ui.View:
     view = ui.View(timeout=None)
     view.add_item(ui.Button(custom_id="mc:refresh", label="Refresh", emoji="🔄", style=discord.ButtonStyle.secondary))
     view.add_item(ui.Button(custom_id="mc:ip", label="Copy IP", emoji="📋", style=discord.ButtonStyle.secondary))
+    view.add_item(ui.Button(custom_id="mc:backup", label="Backup", emoji="💾", style=discord.ButtonStyle.secondary))
     if admin:
         view.add_item(ui.Button(custom_id="mc:start", label="Start", emoji="▶️", style=discord.ButtonStyle.success, row=1))
         view.add_item(ui.Button(custom_id="mc:restart", label="Restart", emoji="🔁", style=discord.ButtonStyle.primary, row=1))
@@ -254,6 +256,26 @@ async def _control(interaction: discord.Interaction, action: str) -> None:
         pass
 
 
+async def _backup(interaction: discord.Interaction) -> None:
+    """Same script, slots and cooldown as the in-game /trigger backup."""
+    who = re.sub(r"[^A-Za-z0-9_]", "", interaction.user.name)[:16] or "discord"
+    await interaction.response.send_message("⏳ Saving a backup…", ephemeral=True)
+    print(f"[minecraft] {interaction.user} -> backup")
+    try:
+        code, out = await _run("python3", str(HCBACKUP), "player", f"{who}-discord", timeout=600)
+    except asyncio.TimeoutError:
+        code, out = 1, "timed out"
+    if code == 0:
+        msg = f"✅ Backup saved. {out.split('(')[-1].rstrip(')')}" if "(" in out else "✅ Backup saved."
+    elif code == 3:
+        msg = f"⏳ Backups are on cooldown — try again in {out.split(': ')[-1]}."
+    elif code == 75:
+        msg = "⏳ Another backup is running — try again in a minute."
+    else:
+        msg = f"❌ Backup failed: {out[-300:]}"
+    await interaction.edit_original_response(content=msg)
+
+
 async def _on_interaction(interaction: discord.Interaction) -> None:
     if interaction.type is not discord.InteractionType.component:
         return
@@ -268,6 +290,8 @@ async def _on_interaction(interaction: discord.Interaction) -> None:
     elif action == "ip":
         # Plain message so mobile users can long-press → Copy Text.
         await interaction.response.send_message(SERVER_ADDRESS, ephemeral=True)
+    elif action == "backup":
+        await _backup(interaction)
     elif action in ("start", "restart", "stop", "yes-restart", "yes-stop", "cancel"):
         if not _is_admin(interaction):
             await interaction.response.send_message("🔒 Only server admins can do that.", ephemeral=True)
