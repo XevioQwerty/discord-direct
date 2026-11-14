@@ -426,11 +426,10 @@ def render_banner(snap: Snapshot, covers: list[bytes]) -> bytes:
     title = str(snap.hub.get("title") or "Guides Hub").upper()
     d.text((x0 - 4, 80), title, font=_font("BebasNeue-Regular.ttf", 132), fill=(255, 255, 255))
 
-    guides = [g for g in snap.guides if not g.auto]
+    # No counts or dates in the image — they'd go stale; the text below the banner carries live stats.
     cats = [c for c in snap.categories if c["id"] != NEW_CATEGORY]
-    newest = max((g.updated for g in snap.guides if g.updated), default=datetime.datetime.now(tz=UTC))
-    stats = f"{len(guides)} guides  •  {len(cats)} categories  •  updated {newest:%b} {newest.day}, {newest.year}"
-    d.text((x0, 214), stats, font=_font("Montserrat[wght].ttf", 24, "SemiBold"), fill=(200, 204, 220))
+    subtitle = str(snap.hub.get("banner_subtitle") or "Tutorials  •  Game Fixes  •  Mods")
+    d.text((x0, 214), subtitle, font=_font("Montserrat[wght].ttf", 24, "SemiBold"), fill=(200, 204, 220))
 
     # Category chips (wrap to two rows, stop before the cover art).
     chip_font = _font("Montserrat[wght].ttf", 15, "Bold")
@@ -438,7 +437,7 @@ def render_banner(snap: Snapshot, covers: list[bytes]) -> bytes:
     cd = ImageDraw.Draw(chips)
     cx, cy, max_x = x0, 264, 690 if cards else W - 64
     for c in cats:
-        label = f"{c['name'].upper()}  {len(snap.in_category(c['id']))}"
+        label = c["name"].upper()
         w = int(cd.textlength(label, font=chip_font)) + 28
         if cx + w > max_x:
             cx, cy = x0, cy + 40

@@ -1,0 +1,33 @@
+{
+  "embeds": [
+    {
+      "description": "# 🛹 THUG PRO — TONY HAWK'S UNDERGROUND ONLINE\n\n**THUG2 abandonware ISO · official THUG Pro launcher · online multiplayer**\n\n> **THUG Pro** is a free fan-made mod for *Tony Hawk's Underground 2* (PC). It adds levels and skaters from across the whole THPS series and has its own **online servers**, so you can still skate with friends. You need THUG2 installed first; the steps below cover that.\n\n-# ─────────────────────────────────\n## 1️⃣ Download THUG2\nGrab **THUG2_FULL.iso** from MEGA (~1.9 GB, abandonware).\n-# Hitting MEGA's download limit? See **[Bypass MEGA Limits](https://discord.com/channels/976680631012589610/1095875312467837001)**.\n\n-# ─────────────────────────────────\n## 2️⃣ Install THUG2\n1. **Right-click** `THUG2_FULL.iso` → **Mount**. Windows 10/11 can do this without extra software.\n2. Open the new drive → run `Setup.exe`.\n3. Install to a folder **outside Program Files**, for example `C:\\Games\\Tony Hawk's Underground 2`.\n4. If it asks for a **CD key**, use one from the *Serial Keys* file on the **[MyAbandonware page](https://www.myabandonware.com/game/tony-hawk-s-underground-2-fvd)**.\n5. **Skip GameSpy Arcade** if it's offered (it's dead).\n-# You don't have to play THUG2 itself. THUG Pro has its own launcher, so it's fine if `THUG2.exe` won't start because of the old disc DRM.\n\n-# ─────────────────────────────────\n## 3️⃣ Install the Requirements\nMost PCs already have these. Install them anyway if THUG Pro won't start:\n• **[Visual C++ 2013 (x86)](https://aka.ms/highdpimfc2013x86enu)**\n• **[DirectX June 2010 Runtime](https://www.microsoft.com/en-us/download/details.aspx?id=8109)**\n• **.NET Framework 4.6+** (Windows 10/11 already include it)\n\n-# ─────────────────────────────────\n## 4️⃣ Install THUG Pro\n1. Download **[THUGProSetup.exe](https://dl.thugpro.com/THUGProSetup.exe)** from the official site.\n2. Run it. When it asks for your THUG2 folder, pick the **`Game`** folder **inside** your install:\n```\nC:\\Games\\Tony Hawk's Underground 2\\Game\n```\n3. Say **Yes** to importing saves and creating **desktop shortcuts**.\n4. The launcher downloads the rest of THUG Pro (2–4 GB). Let it finish.\n\n-# ─────────────────────────────────\n## 5️⃣ Play\nOpen **THUG Pro** from your desktop. Set your resolution and windowed mode in the launcher, then hit **Play**.\n> 🌐 **Online is built in:** go online from the main menu, pick a server from the list and skate. No GameSpy needed.\n\n-# ─────────────────────────────────\n## 🩹 Troubleshooting\n• **Antivirus deletes or blocks it:** false positives are common with THUG Pro. Whitelist `%LOCALAPPDATA%\\THUG Pro`, then run the installer again.\n• **Installer says the folder is wrong:** you picked the main THUG2 folder. Pick the **`Game`** folder inside it instead.\n• **Won't launch or crashes on start:** install the requirements from step 3, and make sure THUG2 isn't in `Program Files`.\n• **Still stuck?** Ask in the official **[thpsX Discord](https://discord.gg/crJrGcY)**.",
+      "color": 16766720,
+      "thumbnail": {
+        "url": "https://thugpro.com/assets/img/thugpro-logo-icon.png"
+      },
+      "footer": {
+        "text": "THUG Pro 0.7.0.0-beta • THUG2 PC abandonware"
+      }
+    }
+  ],
+  "components": [
+    {
+      "type": 1,
+      "components": [
+        {
+          "type": 2,
+          "style": 5,
+          "label": "🛹 THUG Pro Installer",
+          "url": "https://dl.thugpro.com/THUGProSetup.exe"
+        },
+        {
+          "type": 2,
+          "style": 5,
+          "label": "🌐 thugpro.com",
+          "url": "https://thugpro.com/"
+        }
+      ]
+    }
+  ]
+}
