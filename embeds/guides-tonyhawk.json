@@ -1,0 +1,52 @@
+{
+  "embeds": [
+    {
+      "description": "# 🛹 TONY HAWK ONLINE — THUG PRO + reTHAWed\n\n**Free abandonware ISOs · fan-made launchers · revived online servers**\n\n> Two fan mods that keep old-school Tony Hawk alive *with working multiplayer*:\n> 🟡 **THUG Pro** runs on *Tony Hawk's Underground 2*: levels and skaters from the whole THPS series.\n> 🩷 **reTHAWed** runs on *Tony Hawk's American Wasteland*: tons of new content, fixes and OpenSpy online.\n\n**Both install the same way:** install the original game from the ISO, then point the mod's launcher at its **`Game`** folder.\n\n-# ─────────────────────────────────\n## ⚠️ Before You Start (both mods)\n• **Mount** the ISO: right-click it → **Mount** (built into Windows 10/11) → run `Setup.exe`.\n• Install **outside Program Files**, e.g. `C:\\Games\\THUG2` or `C:\\Games\\THAW`.\n• **Skip GameSpy Arcade** if it's offered (it's dead).\n• You **don't** need to play the original game. It's fine if its own `.exe` won't start because of the old disc DRM.\n• Install **[.NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48)** if a launcher won't open.\n• **Antivirus false positives are normal** for both launchers. Whitelist them if they get deleted.\n-# Hitting MEGA's download limit? See **[Bypass MEGA Limits](https://discord.com/channels/976680631012589610/1095875312467837001)**.",
+      "color": 2829617,
+      "image": {
+        "url": "attachment://tony-hawk.png"
+      }
+    },
+    {
+      "description": "## 🟡 THUG Pro (THUG2)\n1. Download **THUG2_FULL.iso** (~1.9 GB) → mount → install THUG2.\n-# CD key prompt? Use one from the *Serial Keys* file on **[MyAbandonware](https://www.myabandonware.com/game/tony-hawk-s-underground-2-fvd)**.\n2. Download and run **[THUGProSetup.exe](https://dl.thugpro.com/THUGProSetup.exe)**.\n3. When it asks for your THUG2 folder, pick the **`Game`** folder inside it:\n```\nC:\\Games\\THUG2\\Game\n```\n4. Say **Yes** to importing saves and desktop shortcuts. Let it download the rest (2–4 GB).\n5. Open **THUG Pro** from the desktop → set resolution/windowed → **Play**. Go online from the main menu and pick a server.\n-# Won't start? Install **[VC++ 2013 x86](https://aka.ms/highdpimfc2013x86enu)** + **[DirectX June 2010](https://www.microsoft.com/en-us/download/details.aspx?id=8109)**. Help: **[thpsX Discord](https://discord.gg/crJrGcY)**",
+      "color": 16766720,
+      "thumbnail": {
+        "url": "https://thugpro.com/assets/img/thugpro-logo-icon.png"
+      }
+    },
+    {
+      "description": "## 🩷 reTHAWed (American Wasteland)\n1. Download **THAW_Full.iso** (~3 GB) → mount → install THAW.\n2. Get the **Windows** updater from **[rethawed.com](https://rethawed.com/#download)** (a small zip with `Updater.exe` inside).\n3. Extract **`Updater.exe`** into THAW's **`Game`** folder:\n```\nC:\\Games\\THAW\\Game\\Updater.exe\n```\n4. Run **`Updater.exe`** and let it download reTHAWed (~7 GB).\n5. Launch reTHAWed and skate. Online runs through OpenSpy, so no GameSpy needed.\n-# Run `Updater.exe` again anytime to update. Game still in Program Files? Move it out first. Help: **[reTHAWed Discord](https://discord.gg/rethawed)**",
+      "color": 15073420,
+      "thumbnail": {
+        "url": "https://rethawed.com/assets/square_icon.png"
+      },
+      "footer": {
+        "text": "THUG Pro 0.7.0.0-beta • reTHAWed 4.4.2.1 • both free & fan-made"
+      }
+    }
+  ],
+  "components": [
+    {
+      "type": 1,
+      "components": [
+        {
+          "type": 2,
+          "style": 5,
+          "label": "🟡 THUG Pro Installer",
+          "url": "https://dl.thugpro.com/THUGProSetup.exe"
+        }
+      ]
+    },
+    {
+      "type": 1,
+      "components": [
+        {
+          "type": 2,
+          "style": 5,
+          "label": "🩷 reTHAWed Updater",
+          "url": "https://rethawed.com/#download"
+        }
+      ]
+    }
+  ]
+}
