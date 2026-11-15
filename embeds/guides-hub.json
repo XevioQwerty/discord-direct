@@ -39,7 +39,7 @@
 
     { "id": "switch",      "title": "Switch Emulator",               "short": "Switch Emu",      "emoji": "🔴", "category": "emulation", "thread": "1102946725431345222",                         "blurb": "Ryujinx & Yuzu on PC",                           "tags": ["nintendo", "ryujinx", "yuzu"] },
     { "id": "rpcs3",       "title": "RPCS3 · PS3 Games",             "short": "RPCS3 / PS3",     "emoji": "🎮", "category": "emulation", "thread": "1102946464893780029",                         "blurb": "Emulate PS3 games & play online",                "tags": ["playstation", "ps3", "online"] },
-    { "id": "skate3",      "title": "Skate 3 Online",                "short": "Skate 3",         "emoji": "🛹", "category": "emulation", "thread": "1409579838133637250",                         "blurb": "Full RPCS3 online setup",                        "tags": ["rpcs3", "ps3", "online"] },
+    { "id": "skate3",      "title": "Skate 3 · Recomp + Online", "short": "Skate 3", "emoji": "🛹", "category": "emulation", "thread": "1409579838133637250", "blurb": "Native PC recomp (fastest) + online, custom skaters · RPCS3 online too", "tags": ["recomp", "xbox 360", "rpcs3", "ps3", "online", "cfss", "custom skaters", "mods"], "status": "working", "image": "https://raw.githubusercontent.com/XevioQwerty/discord-direct/main/assets/guides/skate3-recomp.jpg" },
 
     { "id": "gta",         "title": "GTA V Modding",                 "short": "GTA V Modding",   "emoji": "🔫", "category": "mods",      "thread": "1420920577727922176", "steam_appid": 271590,  "blurb": "Undetected menu · RP / stats / money",           "tags": ["menu", "gta online", "money"] },
     { "id": "gamble",      "title": "Gamble With Unlimited Friends", "short": "Gamble Mod",      "emoji": "🎲", "category": "mods",      "thread": "1512185857724121338", "steam_appid": 3892270, "blurb": "Lift the lobby cap from 6 → 12 players",         "tags": ["lobby", "multiplayer"],                  "status": "working" },
@@ -60,6 +60,7 @@
   ],
 
   "changelog": [
+    { "date": "2026-11-15", "text": "**Skate 3** — native PC recomp, online server & custom skaters" },
     { "date": "2026-11-15", "text": "Added **Tony Hawk Online** — THUG Pro + reTHAWed" },
     { "date": "2026-09-27", "text": "**SteaMidra** guide simplified — recommended fork + OnlineFixManager" },
     { "date": "2026-09-26", "text": "**Forza Horizon 6** → v440.853 + 23 DLCs, new Anker update & DLC list" },
