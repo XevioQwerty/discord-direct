@@ -1,0 +1,39 @@
+{
+  "embeds": [
+    {
+      "description": "# 🎮 SKATE 3 ONLINE — RPCS3 (PS3)\n\n**PS3 version · RPCN · EA Nation sign-in proxy**\n\n> Play the **PS3** version online through the RPCS3 emulator. Do **every** step below, or you'll have trouble connecting to lobbies.\n-# Want the best performance instead? See the **Skate 3 Recomp** guide above. It uses separate servers, so recomp and RPCS3 players can't join each other.\n\n-# ─────────────────────────────────\n## 1️⃣ Install RPCS3 + Skate 3\n1. Follow the **[getting started guide](https://docs.google.com/document/d/1uKYaEodAdBE2DJIE6Gv1pkYb6rOv4369/edit?usp=sharing)** and download the RPCS3 zip from it.\n2. Extract the **`RPCS3`** folder somewhere you control, e.g. `C:\\Games\\RPCS3`.\n-# Avoid Program Files. RPCS3 needs to write into its own folder.\n3. Install Skate 3 in RPCS3 using the same guide.\n\n-# ─────────────────────────────────\n## 2️⃣ Add the Online Files\n1. Download **[Skate_3_RPCS3_Online_Stuff.7z](https://www.mediafire.com/file/xpm36jyz7ehxij3/Skate_3_RPCS3_Online_Stuff.7z/file)**. Password: `s3o`\n2. Extract everything into your **RPCS3 folder** (where `rpcs3.exe` is) → **replace** files when asked.\n\n-# ─────────────────────────────────\n## 3️⃣ Create an RPCN Account\nOpen RPCS3 (**skip** any update prompts) → **Configuration → RPCN → Account → Create Account** → click **Test Account** to make sure it works.\n-# Your RPCN name isn't shown to other players.\n\n-# ─────────────────────────────────\n## 4️⃣ Set Up Skate 3's Config\nRight-click **Skate 3** → **Change Custom Configuration** (or **Create Custom Configuration**):\n• **CPU tab:** XFloat Accuracy → **Approximate XFloat** (stops desync)\n• **Network tab:** match the screenshot below:\n  › Network Status → **Connected**\n  › PSN Status → **RPCN**\n  › IP/Hosts switches → `gosredirector.ea.com=127.0.0.1`\n  › ✅ **Enable UPNP**\n\n-# ─────────────────────────────────\n## 5️⃣ Make Your EA + PSN Accounts\n1. Create a **new EA account** at **[ea.com](https://www.ea.com/login)**.\n-# Need a throwaway email? **[10minutemail](https://10minutemail.com/)** works.\n2. Create a **[PSN account](https://id.sonyentertainmentnetwork.com/id/create_account_ca/)**. ⚠️ **This name is what other players see in lobbies.** Fill in any missing info on your **[PSN profile](https://id.sonyentertainmentnetwork.com/id/management_ca/)**.\n3. Link them: **[EA Account](https://myaccount.ea.com/cp-ui/aboutme/index?gameId=ebisu)** → **Connected Accounts** → link your new PSN account.\n\n-# ─────────────────────────────────\n## 6️⃣ Go Online\n1. Open **`Skate 3 RPCS3 Proxy.exe`** (from the online files).\n2. Enter your **EA email**, **EA password** and **PSN username** → **Save and sign into EA Nation**.\n3. Start Skate 3 in RPCS3 and head online. 🛹\n\n-# ─────────────────────────────────\n## ⚠️ Good to Know\n• **Don't use Adjustables or Toggleables** from the Native Menu while online. They disconnect you from every lobby you join.\n• **Black screen when joining a lobby?** Press the **PlayStation / Xbox button** to bring the menu back.",
+      "color": 28881,
+      "image": {
+        "url": "attachment://skate3-rpcs3-network.png"
+      },
+      "footer": {
+        "text": "Skate 3 [BLUS30464] • RPCS3 + RPCN"
+      }
+    }
+  ],
+  "components": [
+    {
+      "type": 1,
+      "components": [
+        {
+          "type": 2,
+          "style": 5,
+          "label": "📘 Getting Started Guide",
+          "url": "https://docs.google.com/document/d/1uKYaEodAdBE2DJIE6Gv1pkYb6rOv4369/edit?usp=sharing"
+        },
+        {
+          "type": 2,
+          "style": 5,
+          "label": "📦 Online Files",
+          "url": "https://www.mediafire.com/file/xpm36jyz7ehxij3/Skate_3_RPCS3_Online_Stuff.7z/file"
+        },
+        {
+          "type": 2,
+          "style": 5,
+          "label": "🔗 Link PSN to EA",
+          "url": "https://myaccount.ea.com/cp-ui/aboutme/index?gameId=ebisu"
+        }
+      ]
+    }
+  ]
+}
