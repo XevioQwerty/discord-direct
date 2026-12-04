@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime
+import io
 import json
 import os
 import re
@@ -13,6 +14,7 @@ from discord import app_commands
 from discord.ext import commands
 from dotenv import load_dotenv
 
+import color_preview
 import hub
 import zerotier
 import minecraft
@@ -428,6 +430,32 @@ class VerifyButton(discord.ui.Button):
         await interaction.response.send_message("✅ Verified! Welcome to the server.", ephemeral=True)
 
 
+class ColorPreviewButton(discord.ui.Button):
+    def __init__(self) -> None:
+        super().__init__(
+            custom_id="roles:color_preview",
+            label="🎨  Preview colors",
+            style=discord.ButtonStyle.secondary,
+        )
+
+    async def callback(self, interaction: discord.Interaction) -> None:
+        guild = interaction.guild
+        colors = tuple(
+            (name, role.color.value)
+            for name, rid in COLOR_ROLES.items()
+            if guild and (role := guild.get_role(rid))
+        )
+        if not colors:
+            await interaction.response.send_message("No color roles found — ping an admin.", ephemeral=True)
+            return
+        png = color_preview.render(colors)
+        await interaction.response.send_message(
+            "Here's how each color looks in dark mode. Pick one from the 🎨 dropdown.",
+            file=discord.File(io.BytesIO(png), filename="color-preview.png"),
+            ephemeral=True,
+        )
+
+
 class RolePickerView(discord.ui.View):
     def __init__(self) -> None:
         super().__init__(timeout=None)
@@ -436,6 +464,7 @@ class RolePickerView(discord.ui.View):
         self.add_item(AnnouncementsSelect())
         self.add_item(PlatformSelect())
         self.add_item(VerifyButton())
+        self.add_item(ColorPreviewButton())
 
 
 # ── Persistent button / view helpers ──────────────────────────────────────────
