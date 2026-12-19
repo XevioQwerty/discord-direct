@@ -19,6 +19,7 @@ import hub
 import zerotier
 import minecraft
 import waitingroom
+import wifeline
 
 # ── Config ────────────────────────────────────────────────────────────────────
 load_dotenv()
@@ -677,6 +678,8 @@ class DiscoGoon(commands.Bot):
         self.add_view(RolePickerView())
         # Sync global slash commands
         await self.tree.sync()
+        # WifeLine invite endpoint (localhost; exposed through the Cloudflare tunnel)
+        await wifeline.start(self)
 
     async def on_ready(self) -> None:
         assert self.user is not None
