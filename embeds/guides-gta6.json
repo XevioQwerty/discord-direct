@@ -1,0 +1,73 @@
+{
+  "embeds": [
+    {
+      "description": "# 🏙️ GTA VI — XBOX RECOMPILE INSTALL GUIDE\n\n**The leaked Xbox build, running on PC via community compat layers · 147 GB · NVIDIA best right now**\n-# Rockstar hasn't released a PC port. This runs the Xbox Series build through **VODKA** / **Americas Launcher**.\n\n## ⚠️ BEFORE CONTINUING\n\n- 💾 **Storage:** ~**150 GB** install + another ~150 GB while the repack downloads. SSD strongly preferred.\n- 🛡️ **Antivirus:** add your install folder to Windows Defender exclusions. The recompile layers patch executables; Defender will complain.\n- 🎮 **GPU:** NVIDIA = VODKA is king. AMD = try **vodka-rdna** inside Americas Launcher.\n\n-# ─────────────────────────────────\n## 📥 STEP 1 — Extract FF Links\n\nFitGirl's page has 76 FuckingFast parts. Grab them all in one pass with **FitGirl Link Extractor**:\n1. Download **[FitGirl-Link-Extractor.exe v1.0.0](https://github.com/XevioQwerty/fitgirl-ff-link-extractor/releases/tag/v1.0.0)** (28.5 MB, Win 10/11). SmartScreen → More info → Run anyway.\n2. Paste the **[GTA VI FitGirl page](https://fitgirl-repacks.site/grand-theft-auto-6-xbox-recompile/)** URL in. Pick **Edge**, concurrency **4**.\n3. Click **1. Fetch Links** → **2. Extract Selected**. ~90 s later you have 76 direct `dl.fuckingfast.co` URLs auto-saved to `extracted/` next to the exe.\n\n-# ─────────────────────────────────\n## 📥 STEP 2 — Download in JDownloader\n\n1. Grab **[JDownloader 2](https://jdownloader.org/download/index)** if you don't have it.\n2. Open the saved `.txt`, **Ctrl+A → Ctrl+C**.\n3. In JD, click **+ Add New Links** (bottom-left). Paste URLs in the top box. Set your save drive. **Continue**.\n4. **LinkGrabber** will confirm all 76 parts online (~1.95 GiB each, **147.4 GiB total**).\n5. Right-click the top package → **Start Downloads**.\n-# ⚠️ If JD auto-grabs clipboard and shows **\"Nothing found! Deep link analysis?\"** → click **No** and use the Add New Links dialog instead.\n\n-# ─────────────────────────────────\n## ⚙️ STEP 3 — Install\n\n1. Once all parts are green, run **`setup.exe`** as admin from the download folder.\n2. Pick your install location (needs 150 GB free, SSD).\n3. **Uncheck any \"additional files\" / language packs** you don't need.\n4. Install runs 1–2 hours. Walk away.\n5. **After install cleanup** — frees hundreds of GB:\n   - Delete the whole JDownloader download folder (`.rar` parts no longer needed)\n   - Delete the `.bin` files in the install folder (archive chunks, already consumed)\n-# Final game size: ~110 GB.\n\n-# ─────────────────────────────────\n## 🚀 STEP 4 — Launch\n\n**Easy path (recommended):** **[Americas Launcher](https://github.com/isaac-btw/AmericasLauncher)** — one UI, every community runner (VODKA, SandBar, Darner, vodka-rdna for AMD). Install, point at `game_scarlett_master.exe`, pick a runner.\n\n**NVIDIA-only path:** install **[VODKA](https://github.com/skuza-oss/vodka)** standalone and skip the launcher.\n\n**Smooth-in-city settings (RTX 30-series, 8 GB VRAM):**\n- F10 → `frame_rate = 20`, `frame_generation = 3x`, `upscaler_mode = quality`, motion blur off, DoF off, borderless\n- Launcher → VSync off, Allow Tearing on, console **Series S**, enable **MFG Unlocker** (needed for 3× FG on RTX 30)\n-# City is CPU-limited (~21–26 real FPS). 20 cap + 3× FG = 60 shown, smoothest feel.\n\n-# ─────────────────────────────────\n## 🛠️ MODS\n\nTap **🛠️ Mod List** below for installed + planned mods, mod sources, and the gotchas.\n\n-# ─────────────────────────────────\n## 📸 HELP THE GUIDE\n\nMissing screenshots: **FitGirl setup wizard** and **installer unpack progress**. If you have those during your install, **drop them in this thread** so the next person sees what to expect. Any other improvements welcome too.",
+      "color": 15896682,
+      "image": {
+        "url": "https://raw.githubusercontent.com/XevioQwerty/discord-direct/main/assets/guides/gta6-jd-linkgrabber.png"
+      },
+      "footer": {
+        "text": "Xbox build v1.0.2.1 · VODKA 0.9.1 · Americas Launcher 3.5.4 · untested on AMD"
+      }
+    }
+  ],
+  "components": [
+    {
+      "type": 1,
+      "components": [
+        {
+          "type": 2,
+          "style": 5,
+          "label": "🔗 Link Extractor",
+          "url": "https://github.com/XevioQwerty/fitgirl-ff-link-extractor/releases/tag/v1.0.0"
+        },
+        {
+          "type": 2,
+          "style": 5,
+          "label": "📄 FitGirl Page",
+          "url": "https://fitgirl-repacks.site/grand-theft-auto-6-xbox-recompile/"
+        },
+        {
+          "type": 2,
+          "style": 5,
+          "label": "⬇️ JDownloader",
+          "url": "https://jdownloader.org/download/index"
+        }
+      ]
+    },
+    {
+      "type": 1,
+      "components": [
+        {
+          "type": 2,
+          "style": 5,
+          "label": "🚀 Americas Launcher",
+          "url": "https://github.com/isaac-btw/AmericasLauncher"
+        },
+        {
+          "type": 2,
+          "style": 5,
+          "label": "🍸 VODKA",
+          "url": "https://github.com/skuza-oss/vodka"
+        },
+        {
+          "type": 2,
+          "style": 5,
+          "label": "💽 vodka-rdna (AMD)",
+          "url": "https://github.com/VGLALALA/vodka-rdna"
+        }
+      ]
+    },
+    {
+      "type": 1,
+      "components": [
+        {
+          "type": 2,
+          "style": 1,
+          "label": "🛠️ Mod List",
+          "custom_id": "ephemeral:guides-gta6-mods.json"
+        }
+      ]
+    }
+  ]
+}
